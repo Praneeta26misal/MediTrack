@@ -1,0 +1,17 @@
+Model,Feature,Importance
+Logistic Regression,Pregnancies,0.1293
+Logistic Regression,Glucose,0.4127
+Logistic Regression,BloodPressure,0.007
+Logistic Regression,SkinThickness,0.0238
+Logistic Regression,Insulin,0.0065
+Logistic Regression,BMI,0.2414
+Logistic Regression,DiabetesPedigreeFunction,0.1031
+Logistic Regression,Age,0.0762
+Random Forest,Pregnancies,0.0524
+Random Forest,Glucose,0.3636
+Random Forest,BloodPressure,0.0445
+Random Forest,SkinThickness,0.0516
+Random Forest,Insulin,0.1163
+Random Forest,BMI,0.1781
+Random Forest,DiabetesPedigreeFunction,0.077
+Random Forest,Age,0.1165

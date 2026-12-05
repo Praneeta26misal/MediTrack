@@ -1,0 +1,9 @@
+Metric,Value
+Total records,768.0
+Diabetic records,268.0
+Non-diabetic records,500.0
+Diabetic share (%),34.9
+Invalid zeros treated as missing,652.0
+Duplicate rows removed,0.0
+Average age,33.2
+Average BMI,32.4

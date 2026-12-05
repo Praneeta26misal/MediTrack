@@ -1,0 +1,9 @@
+Model,Actual,Predicted,Actual_Label,Predicted_Label,Count,Result
+Logistic Regression,0,0,Non-diabetic,Non-diabetic,73,True Negative
+Logistic Regression,0,1,Non-diabetic,Diabetic,27,False Positive
+Logistic Regression,1,0,Diabetic,Non-diabetic,18,False Negative
+Logistic Regression,1,1,Diabetic,Diabetic,36,True Positive
+Random Forest,0,0,Non-diabetic,Non-diabetic,72,True Negative
+Random Forest,0,1,Non-diabetic,Diabetic,28,False Positive
+Random Forest,1,0,Diabetic,Non-diabetic,11,False Negative
+Random Forest,1,1,Diabetic,Diabetic,43,True Positive

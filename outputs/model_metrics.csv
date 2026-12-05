@@ -1,0 +1,11 @@
+Model,Metric,Value
+Logistic Regression,Accuracy,0.7078
+Logistic Regression,Precision,0.5714
+Logistic Regression,Recall,0.6667
+Logistic Regression,F1-score,0.6154
+Logistic Regression,ROC-AUC,0.8104
+Random Forest,Accuracy,0.7468
+Random Forest,Precision,0.6056
+Random Forest,Recall,0.7963
+Random Forest,F1-score,0.688
+Random Forest,ROC-AUC,0.8256
