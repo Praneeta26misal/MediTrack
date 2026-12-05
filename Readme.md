@@ -1,27 +1,27 @@
 
 MediTrack – Healthcare Analytics & Diabetes Risk Prediction System
 <p align="center"> **An interactive healthcare analytics platform powered by Machine Learning and Data Visualization.** </p>
-<p align="center"> <a href="https://meditrack-k4yu.onrender.com">🌐 Live Demo</a> • <a href="https://public.tableau.com/app/profile/praneeta.misal/viz/MediTrackHealthcareAnalyticsDashboard/MediTrackdashboard">📊 Tableau Dashboard</a> </p>
+<p align="center"> <a href="https://meditrack-k4yu.onrender.com"> Live Demo</a> • <a href="https://public.tableau.com/app/profile/praneeta.misal/viz/MediTrackHealthcareAnalyticsDashboard/MediTrackdashboard"> Tableau Dashboard</a> </p>
 
-📌 About the Project
+ About the Project
 MediTrack is a healthcare analytics and diabetes risk prediction system developed to explore diabetes-related health indicators using data analytics and machine learning.
 The project combines data preprocessing, exploratory data analysis, machine learning models and interactive visualizations through a Flask-based web application.
 It allows users to explore healthcare data, understand model performance and enter health-related parameters to receive diabetes risk predictions.
-🎯 Objectives
+ Objectives
 * Analyze diabetes-related health data using Python.
 * Identify patterns and relationships between different health indicators.
 * Develop machine learning models for diabetes risk prediction.
 * Compare model performance using evaluation metrics.
 * Build an interactive dashboard for healthcare data visualization.
 * Deploy the application as a web-based platform.
-✨ Key Features
+ Key Features
 * Healthcare Analytics: Interactive Tableau dashboard containing six visualizations.
 * Data Analysis: Data cleaning, preprocessing and exploratory data analysis.
 * Machine Learning: Diabetes prediction using Logistic Regression and Random Forest.
 * Model Evaluation: Comparison using Accuracy, Precision, Recall, F1-score and ROC-AUC.
 * Risk Prediction: Interactive form that accepts health-related inputs and displays model predictions.
 * Model Insights: View model performance, confusion matrices and feature importance.
-🛠️ Technology Stack
+ Technology Stack
 Category	Technologies
 Programming Language	Python
 Data Analysis	Pandas, NumPy
@@ -33,7 +33,7 @@ Frontend	HTML, CSS
 Model Storage	Joblib
 Deployment	Render
 Version Control	GitHub
-🤖 Machine Learning Models
+   Machine Learning Models
 MediTrack uses two classification algorithms:
 1. Logistic Regression
 2. Random Forest Classifier
@@ -57,7 +57,7 @@ The dataset includes features such as:
 * Diabetes Pedigree Function
 * Age
 Target variable: Outcome (Diabetic / Non-diabetic)
-🏗️ Project Structure
+ Project Structure
 MediTrack/
 │
 ├── app.py
@@ -88,7 +88,7 @@ MediTrack/
     ├── models.html
     ├── predict.html
     └── about.html
-🚀 Running the Project Locally
+   Running the Project Locally
 1. Clone the repository
 git clone YOUR_GITHUB_REPOSITORY_URL
 cd MediTrack
@@ -105,16 +105,16 @@ pip install -r requirements.txt
 python app.py
 Open the following URL in your browser:
 http://127.0.0.1:5001
-🌐 Live Application
+ Live Application
 MediTrack: https://meditrack-k4yu.onrender.com
 Tableau Dashboard: View Interactive Dashboard
-⚠️ Disclaimer
+ Disclaimer
 MediTrack is an academic project developed for educational and demonstration purposes. Its predictions are based on a publicly available dataset and should not be considered medical advice or a substitute for professional medical diagnosis.
-👩‍💻 Developed By
+ Developed By
 * Ashmita Jaiswal
 * Praneeta Misal
 * Susannah Varghese
 Bachelor of Engineering – Electronics and Computer Science Engineering
 Project: MediTrack – Healthcare Analytics and Diabetes Risk Prediction System
 
-<p align="center"> Made with ❤️ using Python, Machine Learning and Tableau. </p>
+<p align="center"> Made with using Python, Machine Learning and Tableau. </p>
