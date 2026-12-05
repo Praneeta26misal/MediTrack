@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}MediTrack{% endblock %} · MediTrack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="logo" href="{{ url_for('index') }}"><span class="dot"></span>MediTrack</a>
+      <nav>
+        {% for page, label in [('index','Home'),('analytics','Analytics'),('models','Model Insights'),('predict','Risk Prediction'),('about','About')] %}
+          <a href="{{ url_for(page) }}" class="{{ 'active' if request.endpoint == page }}">{{ label }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+
+  <main>{% block content %}{% endblock %}</main>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>MediTrack</strong> is an academic prototype for learning and demonstration. It is not a medical device and does not provide a diagnosis.</p>
+      <p class="muted">Ashmita Jaiswal (10126) · Praneeta Misal (10139) · Susannah Varghese (10160)</p>
+    </div>
+  </footer>
+</body>
+</html>

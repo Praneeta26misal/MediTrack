@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Model Insights{% endblock %}
+{% block content %}
+<section class="wrap section">
+  <p class="eyebrow">Model insights</p>
+  <h1 class="h1s">Logistic Regression vs Random Forest</h1>
+{% if not ready %}
+  <div class="notice">Model results were not found. Run <code>python3 train_model.py</code> first, then refresh this page.</div>
+{% else %}
+  <p class="lead">Both models were tuned with 5-fold cross-validation on the training data and evaluated once on a held-out test set. Every number on this page comes from that run.</p>
+
+  <div class="grid2">
+    <article class="card tint-blue">
+      <h3>Logistic Regression</h3>
+      <p>Combines the health values into a weighted sum and converts it into a probability. Fast and easy to explain. Features are scaled first.</p>
+      <p class="muted small">Cross-validation on training data: recall {{ '%.2f'|format(params['Logistic Regression'].CV_Recall) }}, ROC-AUC {{ '%.2f'|format(params['Logistic Regression'].CV_ROC_AUC) }}</p>
+    </article>
+    <article class="card tint-lav">
+      <h3>Random Forest</h3>
+      <p>Builds many decision trees on random samples and lets them vote. Handles complex patterns but is harder to explain.</p>
+      <p class="muted small">Cross-validation on training data: recall {{ '%.2f'|format(params['Random Forest'].CV_Recall) }}, ROC-AUC {{ '%.2f'|format(params['Random Forest'].CV_ROC_AUC) }}</p>
+    </article>
+  </div>
+
+  <h2>Test-set comparison</h2>
+  <div class="card table-card">
+    <table>
+      <thead><tr><th>Model</th>{% for m in metrics %}<th class="{{ 'focus' if m == 'Recall' }}">{{ m }}</th>{% endfor %}</tr></thead>
+      <tbody>
+      {% for name, row in scores.items() %}
+        <tr><td><strong>{{ name }}</strong></td>
+        {% for m in metrics %}<td class="{{ 'win' if best[m] == name }} {{ 'focus' if m == 'Recall' }}">{{ '%.3f'|format(row[m]) }}</td>{% endfor %}</tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="muted small">Highlighted cells mark the higher score for each metric. The test set is small, so small gaps may be noise.</p>
+
+  <h2>Recall: catching true cases</h2>
+  <p class="muted">In screening, missing someone who truly has the condition (a false negative) is costlier than a false alarm.</p>
+  <div class="grid2">
+  {% for name, c in cms.items() %}
+    {% set pos = c['True Positive'] + c['False Negative'] %}
+    <article class="card">
+      <h3>{{ name }}</h3>
+      <div class="cm">
+        <span></span><b>Predicted non-diabetic</b><b>Predicted diabetic</b>
+        <b>Actual non-diabetic</b><div class="tn">{{ c['True Negative'] }}<small>true negative</small></div><div class="fp">{{ c['False Positive'] }}<small>false positive</small></div>
+        <b>Actual diabetic</b><div class="fn">{{ c['False Negative'] }}<small>false negative</small></div><div class="tp">{{ c['True Positive'] }}<small>true positive</small></div>
+      </div>
+      <p class="small">Caught <strong>{{ c['True Positive'] }} of {{ pos }}</strong> diabetic patients in the test set and missed <strong>{{ c['False Negative'] }}</strong>.</p>
+    </article>
+  {% endfor %}
+  </div>
+
+  <h2>Random Forest feature importance</h2>
+  <div class="card">
+    {% for f in features %}
+      <div class="bar-row"><span>{{ f.Feature }}</span><div class="bar"><i style="width: {{ (100 * f.Importance / top)|round(1) }}%"></i></div><em>{{ '%.1f'|format(100 * f.Importance) }}%</em></div>
+    {% endfor %}
+    <p class="muted small">Share of the forest's decisions attributed to each feature. It shows what the model relied on, not what causes diabetes.</p>
+  </div>
+
+  <h2>Comparison charts</h2>
+  <figure class="card fig"><img src="{{ url_for('static', filename='images/05_model_comparison_roc.png') }}" alt="Model comparison and ROC curves"><figcaption>Metric comparison and ROC curves (test set)</figcaption></figure>
+{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Healthcare analytics · Machine learning</p>
+      <h1>Understand health data. Explore diabetes risk.</h1>
+      <p class="lead">MediTrack cleans real patient data, explores it in an interactive dashboard, compares two machine learning models and gives an experimental risk estimate from health values you enter.</p>
+      <div class="btn-row">
+        <a class="btn primary" href="{{ url_for('analytics') }}">Explore analytics</a>
+        <a class="btn" href="{{ url_for('predict') }}">Check risk estimate</a>
+      </div>
+    </div>
+    <div class="stat-stack">
+      <div class="stat sage"><span>{{ '{:,}'.format(stats.records) if stats else '–' }}</span>patient records analysed</div>
+      <div class="stat blue"><span>{{ stats.share if stats else '–' }}%</span>of records are diabetic</div>
+      <div class="stat blush"><span>2</span>models compared: Logistic Regression and Random Forest</div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section">
+  <h2>What is healthcare analytics?</h2>
+  <div class="grid3">
+    <article class="card"><h3>Collect and study</h3><p>Healthcare analytics studies patient data such as age, glucose, BMI and blood pressure to find useful health patterns.</p></article>
+    <article class="card"><h3>Why it matters</h3><p>Data links health indicators to outcomes, but manual analysis is slow and subtle patterns are easy to miss.</p></article>
+    <article class="card"><h3>How machine learning helps</h3><p>Models learn from past patient records and estimate how closely a new set of values resembles patients who went on to develop diabetes.</p></article>
+  </div>
+</section>
+
+<section class="wrap section">
+  <h2>What MediTrack does</h2>
+  <div class="grid2">
+    <a class="card link" href="{{ url_for('analytics') }}"><h3>Healthcare Analytics →</h3><p>An interactive Tableau dashboard covering outcome split, age, glucose, BMI, blood pressure and correlations.</p></a>
+    <a class="card link" href="{{ url_for('models') }}"><h3>Model Insights →</h3><p>Accuracy, precision, recall, F1-score, ROC-AUC and confusion matrices, with recall in focus.</p></a>
+    <a class="card link" href="{{ url_for('predict') }}"><h3>Risk Prediction →</h3><p>Enter eight health values and see what both trained models predict.</p></a>
+    <a class="card link" href="{{ url_for('about') }}"><h3>About the project →</h3><p>Objectives, methodology, dataset, technologies and honest limitations.</p></a>
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="notice">MediTrack is an academic prototype and not a substitute for professional medical diagnosis. Model outputs are not clinically validated risk percentages.</div>
+</section>
+{% endblock %}

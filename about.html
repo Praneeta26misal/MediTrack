@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<section class="wrap section prose">
+  <p class="eyebrow">About MediTrack</p>
+  <h1 class="h1s">A healthcare analytics and disease risk prediction system</h1>
+  <p class="lead">MediTrack is an academic prototype that analyses public diabetes data, compares two machine learning models and presents the results through a Tableau dashboard and a prediction form. It demonstrates data-driven health risk assessment and is not a substitute for professional medical diagnosis.</p>
+
+  <h2>Problem statement</h2>
+  <p>Healthcare datasets are rich in patient information, but turning them into insight needs systematic cleaning, analysis and modelling. There is a need for an accessible tool that brings preprocessing, visual analytics and predictive modelling together so users can explore health patterns and obtain a preliminary risk estimate in one place.</p>
+
+  <h2>Objectives</h2>
+  <ol>
+    <li>Select and preprocess a public healthcare dataset, handling missing values, outliers and inconsistencies.</li>
+    <li>Perform exploratory analysis to identify trends and correlations among health indicators.</li>
+    <li>Develop machine learning classification models for disease risk prediction.</li>
+    <li>Evaluate and compare the models with standard metrics, with emphasis on recall.</li>
+    <li>Provide an interactive dashboard for insights and model results, and a form for individual predictions.</li>
+    <li>Document the system's limitations and its suitability for preliminary risk assessment.</li>
+  </ol>
+
+  <h2>Methodology</h2>
+  <div class="grid2 steps">
+    <div class="card"><b>1 · Data collection</b><p>Pima Indians Diabetes dataset from Kaggle.</p></div>
+    <div class="card"><b>2 · Preprocessing</b><p>Invalid zeros treated as missing, duplicates checked, outliers capped for analysis, median imputation and scaling inside the model pipeline.</p></div>
+    <div class="card"><b>3 · Exploratory analysis</b><p>Summary statistics, correlations, histograms, box plots and heatmaps.</p></div>
+    <div class="card"><b>4 · Train-test split</b><p>Stratified 80/20 split with a fixed random state, so training data never sees test data.</p></div>
+    <div class="card"><b>5 · Model training</b><p>Logistic Regression and Random Forest, tuned with 5-fold cross-validation.</p></div>
+    <div class="card"><b>6 · Evaluation</b><p>Accuracy, precision, recall, F1-score, ROC-AUC and confusion matrices, with recall prioritised.</p></div>
+    <div class="card"><b>7 · Dashboard</b><p>Interactive Tableau Public dashboard embedded in this website.</p></div>
+    <div class="card"><b>8 · Risk prediction</b><p>Health values in, model prediction and probability out.</p></div>
+  </div>
+
+  <h2>Dataset</h2>
+  <p>The <a href="https://www.kaggle.com/datasets/uciml/pima-indians-diabetes-database" target="_blank" rel="noopener">Pima Indians Diabetes Database</a> contains diagnostic measurements for women of Pima heritage aged 21 and over: pregnancies, glucose, blood pressure, skin thickness, insulin, BMI, diabetes pedigree function, age and a diabetes outcome.
+  {% if stats %}Our copy has <strong>{{ stats.records }}</strong> records, of which <strong>{{ stats.diabetic }}</strong> are diabetic and <strong>{{ stats.non }}</strong> non-diabetic.
+  In glucose, blood pressure, skin thickness, insulin and BMI, a value of zero is physiologically impossible, so <strong>{{ stats.zeros }}</strong> such zeros were treated as missing. Zero pregnancies is valid and was kept.{% endif %}</p>
+
+  <h2>Technologies</h2>
+  <div class="card table-card"><table>
+    <tr><td><strong>Language and backend</strong></td><td>Python, Flask, Jinja templates</td></tr>
+    <tr><td><strong>Data processing</strong></td><td>Pandas, NumPy</td></tr>
+    <tr><td><strong>Machine learning</strong></td><td>Scikit-learn, Joblib</td></tr>
+    <tr><td><strong>Visualisation</strong></td><td>Matplotlib, Seaborn, Tableau Public</td></tr>
+    <tr><td><strong>Frontend</strong></td><td>HTML, CSS</td></tr>
+  </table></div>
+
+  <h2>Limitations</h2>
+  <ul>
+    <li><strong>Small dataset.</strong> Few records means unstable metrics; the test set is especially small, so differences between models can be noise.</li>
+    <li><strong>Narrow population.</strong> All patients are adult women of Pima heritage, so the models may not generalise to men, other ethnic groups or children.</li>
+    <li><strong>Missing data.</strong> Skin thickness and insulin have many unrecorded values that had to be estimated.</li>
+    <li><strong>Imbalanced classes.</strong> Fewer diabetic than non-diabetic records; we use class weighting, which also makes probabilities uncalibrated.</li>
+    <li><strong>Not clinical.</strong> The outcome is a recorded label in an old research dataset. The models have not been clinically validated and must not be used for diagnosis.</li>
+  </ul>
+
+  <h2>Team</h2>
+  <div class="grid3">
+    <div class="card"><b>Ashmita Jaiswal</b><p class="muted">Roll no. 10126</p></div>
+    <div class="card"><b>Praneeta Misal</b><p class="muted">Roll no. 10139</p></div>
+    <div class="card"><b>Susannah Varghese</b><p class="muted">Roll no. 10160</p></div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Risk Prediction{% endblock %}
+{% block content %}
+<section class="wrap section">
+  <p class="eyebrow">Experimental prediction</p>
+  <h1 class="h1s">Diabetes risk estimate</h1>
+  <p class="lead">Enter health values to see what each trained model predicts. The same preprocessing used in training is applied automatically.</p>
+
+{% if not ready %}
+  <div class="notice">The trained models were not found. Run <code>python3 train_model.py</code> first, then restart the app.</div>
+{% else %}
+  <div class="predict-grid">
+    <form method="post" class="card form" novalidate>
+      {% for f in fields %}
+        <label class="{{ 'err' if errors.get(f.name) }}">
+          <span>{{ f.label }}{% if not f.required %} <em>(optional)</em>{% endif %}</span>
+          <input type="number" name="{{ f.name }}" min="{{ f.min }}" max="{{ f.max }}" step="{{ f.step }}" value="{{ form.get(f.name, '') }}" {{ 'required' if f.required }}>
+          <small>{{ errors.get(f.name) or f.hint }}</small>
+        </label>
+      {% endfor %}
+      <button class="btn primary full" type="submit">Predict</button>
+    </form>
+
+    <div>
+    {% if results %}
+      {% for r in results %}
+        <article class="card result {{ 'high' if r.high else 'low' }}">
+          <p class="eyebrow">{{ r.model }}</p>
+          <h3>{{ 'Higher-risk pattern' if r.high else 'Lower-risk pattern' }}</h3>
+          <p class="small">Predicted class: <strong>{{ 'Diabetic' if r.high else 'Non-diabetic' }}</strong></p>
+          <div class="meter"><i style="width: {{ r.pct }}%"></i></div>
+          <p class="small">Model-estimated probability: <strong>{{ r.pct }}%</strong></p>
+        </article>
+      {% endfor %}
+      {% if results[0].high != results[1].high %}<div class="notice">The two models disagree. Treat this result with extra caution.</div>{% endif %}
+      {% for w in warnings %}<div class="notice warn">{{ w }} The estimate may be unreliable.</div>{% endfor %}
+    {% else %}
+      <div class="card placeholder"><h3>Your result appears here</h3><p>Fill in the form and press Predict. Optional fields can be left blank; the model fills them with the typical value from its training data.</p></div>
+    {% endif %}
+      <div class="notice">Academic prototype, not a medical diagnosis. The probability is a model score, not a clinically validated risk percentage. The model was trained on a small dataset of adult women of Pima heritage and may not generalise to other people. Speak to a healthcare professional about any health concern.</div>
+    </div>
+  </div>
+{% endif %}
+</section>
+{% endblock %}
